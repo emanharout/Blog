@@ -32,7 +32,7 @@ const { post } = Astro.props;
                     {post.data.title}
                 </a>
             </h4>
-            <p class="mt-2 text-xs text-fg-2/80">
+            <p class="mt-2 text-xs opacity-70 text-[color-mix(in_oklab,currentColor_40%,var(--color-secondary-600))] dark:text-[color-mix(in_oklab,currentColor_40%,var(--color-secondary-300))]">
                 by {post.data.author} on <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
             </p>
             <p class="mt-3 text-sm line-clamp-3">{post.data.description}</p>
