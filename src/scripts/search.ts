@@ -170,7 +170,7 @@ function processSearchResult(result: FuseResult<SearchablePostData>[]) {
     } else {
         const searchReadout = document.querySelector('#searchReadout');
         if (searchReadout) {
-            searchReadout.textContent = "No results found";
+            searchReadout.textContent = "No posts match that search.";
         };
         searchResultsList.innerHTML = "";
     }
@@ -202,7 +202,7 @@ async function getSearchableJSONData(): Promise<SearchablePostData[] | undefined
     try {
         const response = await fetch('/search.json');
         if (!response.ok) {
-            const errorMessage = 'Something went wrong while executing the search query. Please try again.';
+            const errorMessage = "Search didn't work. Please try again.";
             console.log(errorMessage);
             throw new Error(errorMessage);
         }

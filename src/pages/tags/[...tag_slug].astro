@@ -35,8 +35,8 @@ type Props = {
 
 const { tag, posts } = Astro.props;
 const tagTitle = tag ? toTitleCase(tag) : undefined;
-const title = tagTitle ? `Posts on ${tagTitle}` : 'Topics';
-const description = tagTitle ? `Explore posts on ${tagTitle}.` : 'Explore posts via topics.';
+const title = tagTitle ? `Posts about ${tagTitle}` : 'Topics';
+const description = tagTitle ? `Posts by Eman Harout about ${tagTitle}.` : "Browse Eman Harout's posts by subject.";
 const allTags = getUniqueTags(await getAllPostsSorted());
 ---
 
