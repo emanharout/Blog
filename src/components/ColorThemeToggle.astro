@@ -2,10 +2,11 @@
 import { Icon } from 'astro-icon/components';
 
 // `value` must match the options handled in public/scripts/colorThemeScript.js.
+// Hovering an unselected option tints it in its icon's color, like the footer icons do in the primary color.
 const options = [
-    { value: 'light', label: 'Light', icon: 'color-theme-light-icon', iconClass: 'text-yellow-500 dark:text-yellow-400' },
-    { value: 'dark', label: 'Dark', icon: 'color-theme-dark-icon', iconClass: 'text-sky-400 dark:text-sky-500' },
-    { value: 'system', label: 'Match system', icon: 'color-theme-system-icon', iconClass: 'text-gray-temp-500 dark:text-gray-temp-400' },
+    { value: 'light', label: 'Light', icon: 'color-theme-light-icon', iconClass: 'text-yellow-500 dark:text-yellow-400', hoverClass: 'not-has-checked:hover:bg-yellow-500/12 dark:not-has-checked:hover:bg-yellow-400/12' },
+    { value: 'dark', label: 'Dark', icon: 'color-theme-dark-icon', iconClass: 'text-sky-400 dark:text-sky-500', hoverClass: 'not-has-checked:hover:bg-sky-400/12 dark:not-has-checked:hover:bg-sky-500/12' },
+    { value: 'system', label: 'Match system', icon: 'color-theme-system-icon', iconClass: 'text-gray-temp-500 dark:text-gray-temp-400', hoverClass: 'not-has-checked:hover:bg-gray-temp-500/12 dark:not-has-checked:hover:bg-gray-temp-400/12' },
 ];
 ---
 
@@ -20,11 +21,11 @@ const options = [
     <legend class="sr-only">Color theme</legend>
     <span class="theme-bead" aria-hidden="true"></span>
     {
-        options.map(({ value, label, icon, iconClass }) => (
+        options.map(({ value, label, icon, iconClass, hoverClass }) => (
             <label
-                class="relative z-1 flex items-center justify-center h-full rounded-pill cursor-pointer
-                transition duration-200 ease-in-out
-                has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-tertiary-500"
+                class={`relative z-1 flex items-center justify-center h-full rounded-pill cursor-pointer
+                transition duration-200 ease-in-out motion-reduce:transition-none ${hoverClass}
+                has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-tertiary-500`}
             >
                 <input type="radio" name="theme" value={value} data-label={label} class="sr-only" />
                 <Icon name={icon} size="22" aria-hidden="true" class={`theme-icon size-[22px] ${iconClass}`} />
