@@ -38,6 +38,15 @@ const dawnStars = Array.from({ length: 34 }, () => {
     return `${x}vw ${y}vh rgb(255 255 255 / ${alpha})`;
 }).join(', ');
 
+// Daybreak: fewer, fainter stars than First Light, the last few still showing in the morning sky
+const daybreakRandom = seededRandom(23);
+const daybreakStars = Array.from({ length: 18 }, () => {
+    const x = (4 + daybreakRandom() * 92).toFixed(2);
+    const y = (2 + Math.pow(daybreakRandom(), 1.4) * 30).toFixed(2);
+    const alpha = (0.75 + daybreakRandom() * 0.25).toFixed(2);
+    return `${x}vw ${y}vh rgb(255 255 255 / ${alpha})`;
+}).join(', ');
+
 type Point = [number, number];
 
 // Celestial Atlas: an engraved celestial sphere (rings with degree ticks) and a few constellations, in a 1440x900 chart
@@ -160,10 +169,14 @@ const bauhausCircles: [number, number, number, string, number][] = [
     )
 }
 
-<!-- DAYBREAK: a little after First Light. Pale sky blue above warm peach and gold, a soft glow low down; no stars. -->
+<!-- DAYBREAK: a little after First Light. Pale sky blue above warm peach and gold, a soft glow low down; a few last stars. -->
 {
     show('daybreak') && (
-        <div class="ls-layer ls-daybreak"></div>
+        <div class="ls-layer ls-daybreak">
+            <div class="ls-parallax ls-daybreak-sky" style="--speed: 0.05">
+                <div class="ls-daybreak-stars" style={`box-shadow: ${daybreakStars}`}></div>
+            </div>
+        </div>
     )
 }
 
@@ -437,6 +450,21 @@ const bauhausCircles: [number, number, number, string, number][] = [
             );
     }
 
+    .ls-daybreak-sky {
+        opacity: var(--style-deco);
+        -webkit-mask-image: linear-gradient(180deg, black 0%, black 10%, transparent 36%);
+        mask-image: linear-gradient(180deg, black 0%, black 10%, transparent 36%);
+    }
+    .ls-daybreak-stars {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        animation: ls-fade-twinkle 13s ease-in-out infinite;
+    }
+
     /* CELESTIAL ATLAS */
     .ls-atlas {
         background:
@@ -673,7 +701,8 @@ const bauhausCircles: [number, number, number, string, number][] = [
         .ls-sphere,
         .ls-armillary-rings,
         .ls-wheel,
-        .ls-dawn-stars {
+        .ls-dawn-stars,
+        .ls-daybreak-stars {
             animation: none;
         }
         .ls-parallax {
