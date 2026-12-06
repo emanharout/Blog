@@ -130,7 +130,7 @@
         --orb-gloss: 0.4;
     }
 
-    /* DAYBREAK: a little after First Light. The sun has just risen: pale sky blue over peach and gold, pearly glass, no stars. */
+    /* DAYBREAK: a little after First Light. The sun has just risen: pale sky blue over peach and gold, pearly glass, a few faint stars. */
     :root[data-design='aero'][data-light-style='daybreak']:not(.dark) {
         background-color: hsl(32 60% 93%);
         /* Primary terracotta and secondary sage, well clear of each other */
