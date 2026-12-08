@@ -43,7 +43,7 @@ const daybreakRandom = seededRandom(23);
 const daybreakStars = Array.from({ length: 18 }, () => {
     const x = (4 + daybreakRandom() * 92).toFixed(2);
     const y = (2 + Math.pow(daybreakRandom(), 1.4) * 30).toFixed(2);
-    const alpha = (0.75 + daybreakRandom() * 0.25).toFixed(2);
+    const alpha = Math.min(1, 0.87 + daybreakRandom() * 0.25).toFixed(2);
     return `${x}vw ${y}vh rgb(255 255 255 / ${alpha})`;
 }).join(', ');
 
